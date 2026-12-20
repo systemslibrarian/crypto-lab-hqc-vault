@@ -47,7 +47,7 @@ export const GLOSSARY: Record<string, GlossTerm> = {
   },
   "harvest-now-decrypt-later": {
     short: "Harvest-now-decrypt-later",
-    long: "An adversary captures TLS traffic today and stores it, planning to decrypt it once large quantum computers exist. Any session whose long-term confidentiality matters past 2030 should already be migrating to post-quantum KEMs."
+    long: "An adversary captures TLS traffic today and stores it, hoping a future machine will be powerful and reliable enough to break the recorded key exchange. Any session whose long-term confidentiality matters past 2030 should already be migrating to post-quantum KEMs."
   },
   "quasi-cyclic": {
     short: "Quasi-cyclic codes",

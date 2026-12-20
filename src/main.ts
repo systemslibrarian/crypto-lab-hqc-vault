@@ -48,7 +48,7 @@ app.innerHTML = `
       </div>
       <aside class="cl-hero-why" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
-        <p class="cl-hero-why-text">A quantum computer would break today's RSA and ECC key exchange. NIST is standardizing HQC as a code-based backup to lattice schemes, so a single mathematical break can't compromise every deployed handshake at once.</p>
+        <p class="cl-hero-why-text">Quantum computers already exist. Breaking deployed RSA or elliptic-curve key exchange requires far more reliable quantum computation than anyone has publicly demonstrated. NIST is standardizing HQC as a code-based backup to lattice schemes, so a single mathematical break can't compromise every deployed handshake at once.</p>
       </aside>
     </div>
     <div class="chip-row" role="group" aria-label="Primitive chips">
