@@ -1,0 +1,100 @@
+{
+  "checkedUtc": "2026-12-21T10:43:36.907124+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL11489",
+      "catalogRowAtCheck": 35055,
+      "doi": "10.6028/NIST.FIPS.203",
+      "crossrefDoi": "10.6028/nist.fips.203",
+      "title": "Module-lattice-based key-encapsulation mechanism standard",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2024",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/203/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.203",
+      "note": null
+    },
+    {
+      "catalogId": "CL11485",
+      "catalogRowAtCheck": 35051,
+      "doi": "10.6028/NIST.FIPS.197-upd1",
+      "crossrefDoi": "10.6028/nist.fips.197-upd1",
+      "title": "Advanced Encryption Standard (AES)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2023",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/197/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.197-upd1",
+      "note": "Catalog year is 2001; the DOI and official source identify the 2023 update. The catalog was not edited."
+    },
+    {
+      "catalogId": "CL11469",
+      "catalogRowAtCheck": 35035,
+      "doi": "10.6028/NIST.SP.800-38D",
+      "crossrefDoi": "10.6028/nist.sp.800-38d",
+      "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+      "subtitle": [
+        "GaloisCounter Mode (GCM) and GMAC"
+      ],
+      "authors": [
+        "M J Dworkin"
+      ],
+      "editors": [],
+      "year": 2007,
+      "publisher": "National Institute of Standards and Technology",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-38D",
+      "note": "Crossref splits title/subtitle and omits the slash in GaloisCounter; the visible title follows the official NIST publication title.",
+      "crossrefTitle": [
+        "Recommendation for block cipher modes of operation :"
+      ]
+    }
+  ],
+  "otherReferences": [
+    {
+      "identifier": "HQC specification 2026-10-12",
+      "title": "Hamming Quasi-Cyclic (HQC)",
+      "authors": [
+        "Philippe Gaborit",
+        "Carlos Aguilar-Melchor",
+        "Nicolas Aragon",
+        "Slim Bettaieb",
+        "Loïc Bidoux",
+        "Olivier Blazy",
+        "Jean-Christophe Deneuville",
+        "Edoardo Persichetti",
+        "Gilles Zémor",
+        "Jurjen Bos",
+        "Arnaud Dion",
+        "Jérôme Lacan",
+        "Jean-Marc Robert",
+        "Pascal Véron",
+        "Paulo L. Barreto",
+        "Santosh Ghosh",
+        "Shay Gueron",
+        "Tim Güneysu",
+        "Rafael Misoczki",
+        "Jan Richter-Brockmann",
+        "Nicolas Sendrier",
+        "Jean-Pierre Tillich",
+        "Valentin Vasseur"
+      ],
+      "date": "2026-10-12",
+      "doi": null,
+      "catalogId": null,
+      "catalogIdentityStatus": "unresolved",
+      "officialSource": "https://pqc-hqc.org/doc/hqc_specifications_2026_10_12.pdf",
+      "noDoiReason": "The specification title page supplies no DOI.",
+      "numberOfPdfPages": 72,
+      "editionNote": "Title-page submitter list and date checked; the date is corroborated by the dated filename and changelog date only. No algorithm, parameter or security analysis was performed. The displayed et al. citation is expanded to the complete title-page submitter list here."
+    }
+  ]
+}

@@ -65,3 +65,16 @@ npm run dev
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **HQC specification edition discussed by the lab.** Philippe Gaborit et al. Hamming Quasi-Cyclic (HQC). Specification dated 12 October 2026. [Official specification (no DOI listed)](https://pqc-hqc.org/doc/hqc_specifications_2026_10_12.pdf). The lab already distinguishes this edition from its illustrative older ciphertext format; this reference does not change that implementation boundary.
+- **ML-KEM comparison standard.** National Institute of Standards and Technology (US). Module-Lattice-Based Key-Encapsulation Mechanism Standard. FIPS 203, NIST, 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). Standard behind the ML-KEM comparison; it is a separate KEM from HQC.
+- **AES encryption primitive.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). Defines AES used in the message-encryption part of the demonstration.
+- **GCM authenticated-encryption mode.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). Defines the GCM mode used by the AES-GCM message flow.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
