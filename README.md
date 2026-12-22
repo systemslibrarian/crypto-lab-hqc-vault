@@ -74,6 +74,7 @@ npm run dev
 - **ML-KEM comparison standard.** National Institute of Standards and Technology (US). Module-Lattice-Based Key-Encapsulation Mechanism Standard. FIPS 203, NIST, 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). Standard behind the ML-KEM comparison; it is a separate KEM from HQC.
 - **AES encryption primitive.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). Defines AES used in the message-encryption part of the demonstration.
 - **GCM authenticated-encryption mode.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). Defines the GCM mode used by the AES-GCM message flow.
+- **SHA-256 function specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Defines SHA-256, used in the lab’s illustrative in-browser KEM+DEM flow. The hash standard does not turn the reduced-dimension teaching model into an implementation of an official HQC parameter set.
 
 <!-- END GENERATED FURTHER READING -->
 
