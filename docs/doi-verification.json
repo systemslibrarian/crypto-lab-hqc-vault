@@ -74,6 +74,78 @@
       "checkedUtc": "2026-12-22T01:35:57.321036+00:00",
       "catalogRowAtCheck": 43654,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "catalogId": "EP2016-1194",
+      "doi": "10.1109/tit.2018.2804444",
+      "title": "Efficient Encryption From Random Quasi-Cyclic Codes",
+      "authors": [
+        "Carlos Aguilar Melchor",
+        "Olivier Blazy",
+        "Jean-Christophe Deneuville",
+        "Philippe Gaborit",
+        "Gilles Zémor"
+      ],
+      "year": 2018,
+      "venue": "IEEE Transactions on Information Theory 64(5):3927-3943",
+      "citation": "Carlos Aguilar Melchor, Olivier Blazy, Jean-Christophe Deneuville, Philippe Gaborit and Gilles Zémor. Efficient Encryption From Random Quasi-Cyclic Codes. IEEE Transactions on Information Theory 64(5), 2018.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tit.2018.2804444",
+      "checkedUtc": "2026-12-23",
+      "catalogYearAtCheck": 2016,
+      "catalogIdentityStatus": "DOI, title and first author matched the Master Catalog row (the catalog lists the first author as Carlos Aguilar). The catalog year 2016 is the ePrint 2016/1194 year; OpenAlex dates the journal version this DOI names 2018, which the citation uses. The catalog was not edited. The note was checked against the OpenAlex abstract."
+    },
+    {
+      "catalogId": "CL3524",
+      "doi": "10.1109/isit62367.2026.11654110",
+      "title": "On the Decoding Failure Rate of HQC",
+      "authors": [
+        "Alessandro Annechini",
+        "Alessandro Barenghi",
+        "Gerardo Pelosi"
+      ],
+      "year": 2026,
+      "venue": "IEEE International Symposium on Information Theory (ISIT)",
+      "citation": "Alessandro Annechini, Alessandro Barenghi and Gerardo Pelosi. On the Decoding Failure Rate of HQC. IEEE International Symposium on Information Theory (ISIT), 2026.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/isit62367.2026.11654110",
+      "checkedUtc": "2026-12-23",
+      "catalogYearAtCheck": 2026,
+      "catalogIdentityStatus": "DOI, title, year and first author Alessandro Annechini matched the Master Catalog row. The note was checked against the OpenAlex abstract."
+    },
+    {
+      "catalogId": "CL1894",
+      "doi": "10.46586/tches.v2022.i3.223-263",
+      "title": "Don’t Reject This: Key-Recovery Timing Attacks Due to Rejection-Sampling in HQC and BIKE",
+      "authors": [
+        "Qian Guo",
+        "Clemens Hlauschek",
+        "Thomas Johansson",
+        "Norman Lahr",
+        "Alexander Nilsson",
+        "Robin Leander Schröder"
+      ],
+      "year": 2022,
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems 2022(3):223-263",
+      "citation": "Qian Guo, Clemens Hlauschek, Thomas Johansson, Norman Lahr, Alexander Nilsson and Robin Leander Schröder. Don't Reject This: Key-Recovery Timing Attacks Due to Rejection-Sampling in HQC and BIKE. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2022(3), 2022.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2022.i3.223-263",
+      "checkedUtc": "2026-12-23",
+      "catalogYearAtCheck": 2022,
+      "catalogIdentityStatus": "DOI, title, year and first author Qian Guo matched the Master Catalog row. The note was checked against the OpenAlex abstract."
+    },
+    {
+      "catalogId": "CL1978",
+      "doi": "10.46586/tches.v2025.i4.254-289",
+      "title": "Multi-Value Plaintext-Checking and Full-Decryption Oracle-Based Attacks on HQC from Offline Templates",
+      "authors": [
+        "Haiyue Dong",
+        "Qian Guo"
+      ],
+      "year": 2025,
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems 2025(4):254-289",
+      "citation": "Haiyue Dong and Qian Guo. Multi-Value Plaintext-Checking and Full-Decryption Oracle-Based Attacks on HQC from Offline Templates. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2025(4), 2025.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2025.i4.254-289",
+      "checkedUtc": "2026-12-23",
+      "catalogYearAtCheck": 2025,
+      "catalogIdentityStatus": "DOI, title, year and first author Haiyue Dong matched the Master Catalog row. The note was checked against the OpenAlex abstract."
     }
   ],
   "otherReferences": [

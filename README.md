@@ -52,25 +52,17 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-
-- [crypto-lab-kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) — ML-KEM, the lattice-based KEM HQC diversifies against.
-- [crypto-lab-bike-vault](https://systemslibrarian.github.io/crypto-lab-bike-vault/) — BIKE, the other code-based (QC-MDPC) post-quantum KEM.
-- [crypto-lab-mceliece-gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/) — Classic McEliece, the conservative Goppa-code KEM in the same family.
-- [crypto-lab-hqc-timing](https://systemslibrarian.github.io/crypto-lab-hqc-timing/) — a timing-oracle attack on HQC's decoder, the implementation-security side of this scheme.
-- [crypto-lab-syndrome-drain](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/) — decoding-failure (DOOM) attacks across BIKE, HQC, and Classic McEliece.
-
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original HQC paper.** Carlos Aguilar Melchor, Olivier Blazy, Jean-Christophe Deneuville, Philippe Gaborit and Gilles Zémor. Efficient Encryption From Random Quasi-Cyclic Codes. IEEE Transactions on Information Theory 64(5), 2018. [doi:10.1109/tit.2018.2804444](https://doi.org/10.1109/tit.2018.2804444). Proposes HQC as an encryption scheme built on the difficulty of decoding random quasi-cyclic codes, reduces its IND-CPA security to the decision QCSD problem and analyses its decryption failure probability: the construction and the assumption that panels 2 and 3 build at toy size.
 - **HQC specification edition discussed by the lab.** Philippe Gaborit et al. Hamming Quasi-Cyclic (HQC). Specification dated 12 October 2026. [Official specification (no DOI listed)](https://pqc-hqc.org/doc/hqc_specifications_2026_10_12.pdf). The lab already distinguishes this edition from its illustrative older ciphertext format; this reference does not change that implementation boundary.
+- **Decoding failure rate of HQC.** Alessandro Annechini, Alessandro Barenghi and Gerardo Pelosi. On the Decoding Failure Rate of HQC. IEEE International Symposium on Information Theory (ISIT), 2026. [doi:10.1109/isit62367.2026.11654110](https://doi.org/10.1109/isit62367.2026.11654110). Explains that HQC's decryption failures reveal information about the private key, then drops the independence assumption of the designers' failure-rate model and derives a closed-form model showing that the published rates stay conservative; the Bit-flip lab and the verifier (panels 6 and 9) measure the failures of this lab's toy code directly.
+- **Timing attack through the FO re-encryption.** Qian Guo, Clemens Hlauschek, Thomas Johansson, Norman Lahr, Alexander Nilsson and Robin Leander Schröder. Don't Reject This: Key-Recovery Timing Attacks Due to Rejection-Sampling in HQC and BIKE. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2022(3), 2022. [doi:10.46586/tches.v2022.i3.223-263](https://doi.org/10.46586/tches.v2022.i3.223-263). Recovers the HQC secret key from about 866,000 idealized decapsulation timing queries at the 128-bit level, because the rejection sampling inside the deterministic re-encryption of decapsulation leaks secret-dependent timing, with the constant-time BCH decoder and with the Reed-Muller Reed-Solomon decoder alike: the side-channel timing toy's constant-time lesson applies to every secret-dependent step of decapsulation, including the FO re-encryption that real HQC runs and this lab's simplified tag check leaves out.
+- **Plaintext-checking and full-decryption oracle attacks.** Haiyue Dong and Qian Guo. Multi-Value Plaintext-Checking and Full-Decryption Oracle-Based Attacks on HQC from Offline Templates. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2025(4), 2025. [doi:10.46586/tches.v2025.i4.254-289](https://doi.org/10.46586/tches.v2025.i4.254-289). Key-recovery attacks on HQC through plaintext-checking and full-decryption oracles, which side-channel leakage can supply: two queries to a perfect full-decryption oracle recover an hqc-128 secret key, and the attacks are validated on an ARM Cortex-M4. The Tamper lab's FO check decides which ciphertexts are accepted; it does not stop an implementation from leaking while it checks.
 - **ML-KEM comparison standard.** National Institute of Standards and Technology (US). Module-Lattice-Based Key-Encapsulation Mechanism Standard. FIPS 203, NIST, 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). Standard behind the ML-KEM comparison; it is a separate KEM from HQC.
 - **AES encryption primitive.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). Defines AES used in the message-encryption part of the demonstration.
 - **GCM authenticated-encryption mode.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). Defines the GCM mode used by the AES-GCM message flow.
@@ -78,4 +70,22 @@ npm run dev
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [HQC Timing](https://systemslibrarian.github.io/crypto-lab-hqc-timing/)
+- [BIKE Vault](https://systemslibrarian.github.io/crypto-lab-bike-vault/)
+- [Syndrome Drain](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/)
+- [McEliece Gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/)
+- [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

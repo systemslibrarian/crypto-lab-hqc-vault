@@ -1,5 +1,13 @@
 [
   {
+    "label": "Original HQC paper",
+    "citation": "Carlos Aguilar Melchor, Olivier Blazy, Jean-Christophe Deneuville, Philippe Gaborit and Gilles Zémor. Efficient Encryption From Random Quasi-Cyclic Codes. IEEE Transactions on Information Theory 64(5), 2018.",
+    "doi": "10.1109/tit.2018.2804444",
+    "catalogId": "EP2016-1194",
+    "checkedUtc": "2026-12-23",
+    "note": "Proposes HQC as an encryption scheme built on the difficulty of decoding random quasi-cyclic codes, reduces its IND-CPA security to the decision QCSD problem and analyses its decryption failure probability: the construction and the assumption that panels 2 and 3 build at toy size."
+  },
+  {
     "label": "HQC specification edition discussed by the lab",
     "citation": "Philippe Gaborit et al. Hamming Quasi-Cyclic (HQC). Specification dated 12 October 2026.",
     "doi": null,
@@ -9,6 +17,30 @@
     "linkLabel": "Official specification (no DOI listed)",
     "noDoiReason": "The specification title page supplies no DOI.",
     "note": "The lab already distinguishes this edition from its illustrative older ciphertext format; this reference does not change that implementation boundary."
+  },
+  {
+    "label": "Decoding failure rate of HQC",
+    "citation": "Alessandro Annechini, Alessandro Barenghi and Gerardo Pelosi. On the Decoding Failure Rate of HQC. IEEE International Symposium on Information Theory (ISIT), 2026.",
+    "doi": "10.1109/isit62367.2026.11654110",
+    "catalogId": "CL3524",
+    "checkedUtc": "2026-12-23",
+    "note": "Explains that HQC's decryption failures reveal information about the private key, then drops the independence assumption of the designers' failure-rate model and derives a closed-form model showing that the published rates stay conservative; the Bit-flip lab and the verifier (panels 6 and 9) measure the failures of this lab's toy code directly."
+  },
+  {
+    "label": "Timing attack through the FO re-encryption",
+    "citation": "Qian Guo, Clemens Hlauschek, Thomas Johansson, Norman Lahr, Alexander Nilsson and Robin Leander Schröder. Don't Reject This: Key-Recovery Timing Attacks Due to Rejection-Sampling in HQC and BIKE. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2022(3), 2022.",
+    "doi": "10.46586/tches.v2022.i3.223-263",
+    "catalogId": "CL1894",
+    "checkedUtc": "2026-12-23",
+    "note": "Recovers the HQC secret key from about 866,000 idealized decapsulation timing queries at the 128-bit level, because the rejection sampling inside the deterministic re-encryption of decapsulation leaks secret-dependent timing, with the constant-time BCH decoder and with the Reed-Muller Reed-Solomon decoder alike: the side-channel timing toy's constant-time lesson applies to every secret-dependent step of decapsulation, including the FO re-encryption that real HQC runs and this lab's simplified tag check leaves out."
+  },
+  {
+    "label": "Plaintext-checking and full-decryption oracle attacks",
+    "citation": "Haiyue Dong and Qian Guo. Multi-Value Plaintext-Checking and Full-Decryption Oracle-Based Attacks on HQC from Offline Templates. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2025(4), 2025.",
+    "doi": "10.46586/tches.v2025.i4.254-289",
+    "catalogId": "CL1978",
+    "checkedUtc": "2026-12-23",
+    "note": "Key-recovery attacks on HQC through plaintext-checking and full-decryption oracles, which side-channel leakage can supply: two queries to a perfect full-decryption oracle recover an hqc-128 secret key, and the attacks are validated on an ARM Cortex-M4. The Tamper lab's FO check decides which ciphertexts are accepted; it does not stop an implementation from leaking while it checks."
   },
   {
     "label": "ML-KEM comparison standard",
