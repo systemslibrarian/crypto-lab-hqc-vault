@@ -124,35 +124,53 @@ export function setupCopyButtons(): void {
 
 export interface TocItem {
   id: string;
+  /** The exhibit's own number, as its heading shows it ("01", "02b"). */
+  num: string;
   label: string;
 }
 
+/**
+ * The exhibit strip: one numbered cell per exhibit, linking to its section.
+ * The number is aria-hidden, so each link is named by the exhibit's title alone.
+ * The cell of the exhibit being read carries aria-current="true".
+ */
 export function setupToc(items: TocItem[]): void {
   const nav = document.querySelector<HTMLElement>("#toc");
   if (!nav) return;
-  nav.innerHTML = items
+  nav.innerHTML = `<ol role="list">${items
     .map(
       (item) =>
-        `<a href="#${item.id}" data-toc="${item.id}">${escapeHtml(item.label)}</a>`
+        `<li><a class="exhibit-strip-item" href="#${item.id}" data-toc="${item.id}"><span class="exhibit-strip-num" aria-hidden="true">${escapeHtml(item.num)}</span> ${escapeHtml(item.label)}</a></li>`
     )
-    .join("");
+    .join("")}</ol>`;
 
   const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("a[data-toc]"));
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          const id = entry.target.id;
-          links.forEach((link) => {
-            link.classList.toggle("active", link.dataset.toc === id);
-          });
-        }
-      }
+  const targets = items.map((item) => document.getElementById(item.id));
+  let frame = 0;
+  const markCurrent = () => {
+    frame = 0;
+    // An exhibit is current once its top has passed just under the sticky top bar,
+    // so the cell a reader clicked is the one underlined when the exhibit lands.
+    const line = (document.querySelector(".cl-topbar")?.getBoundingClientRect().bottom ?? 0) + 32;
+    let current = -1;
+    targets.forEach((target, i) => {
+      if (target && target.getBoundingClientRect().top <= line) current = i;
+    });
+    // Past the end of the last exhibit, no cell is current.
+    const last = targets[targets.length - 1];
+    if (current === targets.length - 1 && last && last.getBoundingClientRect().bottom < line) current = -1;
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!frame) frame = requestAnimationFrame(markCurrent);
     },
-    { rootMargin: "-30% 0px -55% 0px" }
+    { passive: true }
   );
-  for (const item of items) {
-    const el = document.getElementById(item.id);
-    if (el) observer.observe(el);
-  }
+  window.addEventListener("resize", markCurrent);
+  markCurrent();
 }

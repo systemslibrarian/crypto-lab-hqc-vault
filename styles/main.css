@@ -77,23 +77,29 @@ body { min-height: 100vh; }
 }
 .skip-link:focus { top: 0.5rem; }
 
-.page {
+/* The one content column: the page (#app), Further reading, Related demos and
+   the footer all sit in it, so they share the exhibit cards' left and right edges. */
+.page-column {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0.75rem;
+  padding: 0 0.75rem;
 }
 
-.hero, .panel, .footer {
+.page { padding-top: 0.75rem; }
+
+.panel {
   background-color: var(--panel);
   border: 1px solid var(--line);
   border-radius: 1rem;
   box-shadow: 0 8px 30px rgb(0 0 0 / 0.06);
 }
 
+/* The hero sits on the content column with a rule under it, as in the shared
+   layout's model, rather than in a card of its own. */
 .hero {
   position: relative;
-  padding: 1rem;
-  padding-right: 4.5rem;
+  padding: 0 0 1.25rem;
+  border-bottom: 1px solid var(--line);
 }
 
 h1, h2, h3 { line-height: 1.2; }
@@ -116,43 +122,6 @@ h1, h2, h3 { line-height: 1.2; }
   border-radius: 0.5rem;
 }
 
-.toc {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  margin-top: 0.9rem;
-  padding: 0.5rem 0.6rem;
-  background-color: color-mix(in srgb, var(--panel) 92%, var(--bg-alt));
-  border: 1px solid var(--line);
-  border-radius: 0.75rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.5rem;
-  font-size: 0.85rem;
-  backdrop-filter: blur(6px);
-}
-.toc a {
-  text-decoration: none;
-  color: var(--text);
-  padding: 0.25rem 0.55rem;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-/* With 44px-tall tap targets the 13-item chip bar wraps to several rows; keeping
-   it sticky would cover most of a 360px-wide viewport, so it only sticks on wide
-   screens. */
-@media (max-width: 759px) { .toc { position: static; } }
-.toc a:hover { border-color: var(--line); }
-.toc a.active {
-  background-color: color-mix(in srgb, var(--accent) 22%, transparent);
-  border-color: var(--accent);
-  color: var(--text);
-  font-weight: 600;
-}
-
 /* `minmax(0, 1fr)`, not the default `auto` track: an auto track takes its
    minimum from the widest item's min-content, and #panel-compare's table is
    `min-width: 980px`. That one table was sizing the whole column, so every
@@ -161,7 +130,11 @@ h1, h2, h3 { line-height: 1.2; }
    never got the chance to scroll, because nothing constrained it. Flooring the
    track at 0 puts the scrolling back inside .table-wrap where it belongs. */
 .panels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; margin-top: 0.9rem; }
-.panel { padding: 1rem; }
+.panel {
+  padding: 1rem;
+  /* A strip link lands the exhibit's top just under the sticky top bar. */
+  scroll-margin-top: 5rem;
+}
 
 .chip-row, .callouts, .links, .controls-row {
   display: flex;
@@ -765,13 +738,6 @@ caption {
   margin: 0.4rem 0 0.2rem;
 }
 
-.footer {
-  margin-top: 1rem;
-  padding: 1rem;
-  display: grid;
-  gap: 0.5rem;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -789,9 +755,9 @@ caption {
 }
 
 @media (min-width: 760px) {
-  .page { padding: 1.2rem; }
-  .hero, .panel, .footer { padding: 1.2rem; }
-  .hero { padding-right: 4.7rem; }
+  .page-column { padding: 0 1.2rem; }
+  .page { padding-top: 1.2rem; }
+  .panel { padding: 1.2rem; }
   .viz-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
@@ -817,19 +783,113 @@ caption {
 
 .aes-plaintext { white-space: pre-wrap; }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
-#further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--panel);
-  color: var(--text);
-  overflow-wrap: anywhere;
+/* ── Exhibit strip, Further reading, Related demos, footer (shared layout) ── */
+/* The shared names map to this lab's palette on these blocks only: --surface is
+   --panel, --text-dim is --muted, --border is --line, and the strip's cell lines
+   use --line-strong, the control-boundary colour that keeps 3:1. */
+.exhibit-strip,
+#further-reading,
+.related-demos,
+.scripture-footer {
+  --surface: var(--panel);
+  --text-dim: var(--muted);
+  --border: var(--line);
+  --control-border: var(--line-strong);
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.9rem; }
-#further-reading a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* The strip. --strip-line is the cell boundary: map it to the lab's control-border colour, which must reach 3:1
+   against the page background and against a cell, hovered or not (the lab's non-text contrast gate measures it).
+   Each cell draws its own top and left line; the list draws the right and bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--control-border, var(--border-strong, var(--border))); margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+/* 5%, not 8%: over an 8% tint the --line-strong cell edge measures 2.88:1; at 5% it keeps 3.10:1. */
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num,
+.exhibit-strip-item[aria-current="true"] .exhibit-strip-num { color: var(--accent); }
+/* Fourteen cells do not fit one row below about 1,024 px: labels such as "Diversity" and "Compare" ran into the
+   next cell. Up to 1,100 px the strip is two rows of seven; the phone rule below takes over at 760 px. */
+@media (max-width: 1100px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+/* The source link is one unbroken string, wider than a phone's column. */
+.scripture-footer .footer-links { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}

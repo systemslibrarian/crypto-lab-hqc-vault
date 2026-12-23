@@ -65,7 +65,7 @@ app.innerHTML = `
     </p>
   </header>
 
-  <nav id="toc" class="toc" aria-label="Section navigation"></nav>
+  <nav id="toc" class="exhibit-strip" aria-label="Exhibits"></nav>
 
   <main class="panels" id="main-content" aria-label="Interactive HQC panels">
 
@@ -384,18 +384,6 @@ app.innerHTML = `
 
   </main>
 
-  <footer class="footer" aria-label="Footer">
-    <a class="badge" href="https://github.com/systemslibrarian/crypto-lab-hqc-vault" target="_blank" rel="noreferrer">github.com/systemslibrarian/crypto-lab-hqc-vault</a>
-    <p class="related-demos">Related demos:
-      <a class="badge" href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/" target="_blank" rel="noreferrer">crypto-lab-kyber-vault</a>
-      <a class="badge" href="https://systemslibrarian.github.io/crypto-lab-bike-vault/" target="_blank" rel="noreferrer">crypto-lab-bike-vault</a>
-      <a class="badge" href="https://systemslibrarian.github.io/crypto-lab-mceliece-gate/" target="_blank" rel="noreferrer">crypto-lab-mceliece-gate</a>
-      <a class="badge" href="https://systemslibrarian.github.io/crypto-lab-hqc-timing/" target="_blank" rel="noreferrer">crypto-lab-hqc-timing</a>
-      <a class="badge" href="https://systemslibrarian.github.io/crypto-lab-syndrome-drain/" target="_blank" rel="noreferrer">crypto-lab-syndrome-drain</a>
-    </p>
-    <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
-  </footer>
-
   <div id="live-region" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
 </div>
 `;
@@ -409,19 +397,20 @@ let stepMode = false;
 // ---------- TOC, glossary, copy ----------
 
 setupToc([
-  { id: "panel-threat", label: "1. Why PQ" },
-  { id: "panel-construction", label: "2. How HQC is built" },
-  { id: "panel-concat", label: "2b. Two-layer code" },
-  { id: "panel-keygen", label: "3. Keygen" },
-  { id: "panel-encap", label: "4. Encap / decap" },
-  { id: "panel-aes", label: "5. AES" },
-  { id: "panel-bitflip", label: "6. Bit-flip lab" },
-  { id: "panel-tamper", label: "7. Tamper lab" },
-  { id: "panel-sidechannel", label: "8. Side-channel" },
-  { id: "panel-verify", label: "9. Verifier" },
-  { id: "panel-compare", label: "10. Compare" },
-  { id: "panel-diversity", label: "11. Diversity" },
-  { id: "panel-glossary", label: "12. Glossary" }
+  { id: "panel-threat", num: "01", label: "Why PQ" },
+  { id: "panel-construction", num: "02", label: "How HQC is built" },
+  { id: "panel-concat", num: "02b", label: "Two-layer code" },
+  { id: "panel-keygen", num: "03", label: "Keygen" },
+  { id: "panel-encap", num: "04", label: "Encap / decap" },
+  { id: "panel-aes", num: "05", label: "AES" },
+  { id: "panel-bitflip", num: "06", label: "Bit-flip lab" },
+  { id: "panel-tamper", num: "07", label: "Tamper lab" },
+  { id: "panel-sidechannel", num: "08", label: "Side-channel" },
+  { id: "panel-verify", num: "09", label: "Verifier" },
+  { id: "panel-compare", num: "10", label: "Compare" },
+  { id: "panel-diversity", num: "11", label: "Diversity" },
+  { id: "panel-glossary", num: "12", label: "Glossary" },
+  { id: "panel-export", num: "13", label: "Export" }
 ]);
 setupGlossary(GLOSSARY);
 setupCopyButtons();
